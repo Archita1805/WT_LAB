@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5e6d3;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5c4033;
+        }
+
+        form {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            margin: 5px;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            background-color: #8b5e3c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Order Management System</h1>
+
+<!-- Form -->
+<form id="orderForm">
+    <input type="text" id="customerName" placeholder="Customer Name" required>
+    <input type="text" id="product" placeholder="Product" required>
+    <input type="number" id="quantity" placeholder="Quantity" required>
+    <input type="number" id="price" placeholder="Price" required>
+    <button type="submit">Add Order</button>
+</form>
+
+<!-- Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="orderTable"></tbody>
+</table>
+
+<script>
+const API = "http://localhost:8080/orders";
+
+// Load orders
+function loadOrders() {
+    fetch(API)
+        .then(res => res.json())
+        .then(data => {
+            let table = "";
+            data.forEach(order => {
+                table += `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${order.customerName}</td>
+                        <td>${order.product}</td>
+                        <td>${order.quantity}</td>
+                        <td>${order.price}</td>
+                        <td>
+                            <button onclick="deleteOrder(${order.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById("orderTable").innerHTML = table;
+        });
+}
+
+// Add order
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const order = {
+        customerName: document.getElementById("customerName").value,
+        product: document.getElementById("product").value,
+        quantity: document.getElementById("quantity").value,
+        price: document.getElementById("price").value
+    };
+
+    fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+    })
+    .then(() => {
+        loadOrders();
+        this.reset();
+    });
+});
+
+// Delete order
+function deleteOrder(id) {
+    fetch(`${API}/${id}`, {
+        method: "DELETE"
+    }).then(() => loadOrders());
+}
+
+// Initial load
+loadOrders();
+</script>
+
+</body>
+</html>

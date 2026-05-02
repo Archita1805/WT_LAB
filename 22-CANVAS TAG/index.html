@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas Drawing App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+    }
+
+    .controls {
+      margin: 10px;
+    }
+
+    canvas {
+      border: 2px solid black;
+      width: 90vw;
+      height: 70vh;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Canvas Drawing Tool</h2>
+
+<div class="controls">
+  <label>Select Shape: </label>
+  <select id="shape">
+    <option value="line">Line</option>
+    <option value="rectangle">Rectangle</option>
+    <option value="circle">Circle</option>
+    <option value="triangle">Triangle</option>
+    <option value="ellipse">Ellipse</option>
+  </select>
+
+  <button onclick="clearCanvas()">Clear</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const shapeSelector = document.getElementById("shape");
+
+  let points = [];
+
+  function resizeCanvas() {
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  canvas.addEventListener("click", function (e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    points.push({ x, y });
+
+    if (points.length === 2) {
+      drawShape(points[0], points[1]);
+      points = [];
+    }
+  });
+
+  function drawShape(p1, p2) {
+    const shape = shapeSelector.value;
+
+    switch (shape) {
+      case "line":
+        drawLine(p1, p2);
+        break;
+      case "rectangle":
+        drawRectangle(p1, p2);
+        break;
+      case "circle":
+        drawCircle(p1, p2);
+        break;
+      case "triangle":
+        drawTriangle(p1, p2);
+        break;
+      case "ellipse":
+        drawEllipse(p1, p2);
+        break;
+    }
+  }
+
+  function drawLine(p1, p2) {
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.strokeStyle = "blue";
+    ctx.stroke();
+  }
+
+  function drawRectangle(p1, p2) {
+    ctx.beginPath();
+    ctx.rect(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y);
+    ctx.strokeStyle = "red";
+    ctx.stroke();
+  }
+
+  function drawCircle(p1, p2) {
+    const radius = Math.sqrt(
+      Math.pow(p2.x - p1.x, 2) + Math.pow(p2.y - p1.y, 2)
+    );
+
+    ctx.beginPath();
+    ctx.arc(p1.x, p1.y, radius, 0, 2 * Math.PI);
+    ctx.strokeStyle = "green";
+    ctx.stroke();
+  }
+
+  function drawTriangle(p1, p2) {
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p1.x, p2.y);
+    ctx.closePath();
+    ctx.strokeStyle = "purple";
+    ctx.stroke();
+  }
+
+  function drawEllipse(p1, p2) {
+    const centerX = (p1.x + p2.x) / 2;
+    const centerY = (p1.y + p2.y) / 2;
+
+    const radiusX = Math.abs(p2.x - p1.x) / 2;
+    const radiusY = Math.abs(p2.y - p1.y) / 2;
+
+    ctx.beginPath();
+    ctx.ellipse(centerX, centerY, radiusX, radiusY, 0, 0, 2 * Math.PI);
+    ctx.strokeStyle = "orange";
+    ctx.stroke();
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+</script>
+
+</body>
+</html>

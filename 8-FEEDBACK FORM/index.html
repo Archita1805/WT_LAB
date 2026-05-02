@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Form</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        form { background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background: #007bff; color: white; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .error { color: red; font-size: 14px; margin-top: -10px; margin-bottom: 15px; }
+        .feedback-list { background: #e8f4fd; padding: 20px; border-radius: 8px; }
+        .feedback-item { background: white; padding: 15px; margin-bottom: 10px; border-radius: 4px; border-left: 4px solid #007bff; }
+        .no-feedback { text-align: center; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useRef, useEffect } = React;
+
+        function App() {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                rating: '',
+                comment: ''
+            });
+            const [feedbacks, setFeedbacks] = useState([]);
+            const [errors, setErrors] = useState({});
+            const [isSubmitting, setIsSubmitting] = useState(false);
+            const nameRef = useRef(null);
+
+            useEffect(() => {
+                nameRef.current.focus();
+            }, []);
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+                if (errors[name]) {
+                    setErrors(prev => ({ ...prev, [name]: '' }));
+                }
+            };
+
+            const validateForm = () => {
+                const newErrors = {};
+                if (!formData.name.trim()) newErrors.name = 'Name is required';
+                if (!formData.email.trim()) {
+                    newErrors.email = 'Email is required';
+                } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+                    newErrors.email = 'Email is invalid';
+                }
+                if (!formData.rating) newErrors.rating = 'Rating is required';
+                if (!formData.comment.trim()) newErrors.comment = 'Comment is required';
+                return newErrors;
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                const newErrors = validateForm();
+                if (Object.keys(newErrors).length > 0) {
+                    setErrors(newErrors);
+                    return;
+                }
+                setIsSubmitting(true);
+                setTimeout(() => {
+                    const newFeedback = {
+                        ...formData,
+                        id: Date.now(),
+                        submittedAt: new Date().toLocaleString()
+                    };
+                    setFeedbacks(prev => [newFeedback, ...prev]);
+                    setFormData({ name: '', email: '', rating: '', comment: '' });
+                    setErrors({});
+                    setIsSubmitting(false);
+                }, 1000);
+            };
+
+            return (
+                <div>
+                    <h1>Student Feedback Form</h1>
+                    <form onSubmit={handleSubmit}>
+                        <label htmlFor="name">Name:</label>
+                        <input
+                            ref={nameRef}
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                        />
+                        {errors.name && <div className="error">{errors.name}</div>}
+
+                        <label htmlFor="email">Email:</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                        />
+                        {errors.email && <div className="error">{errors.email}</div>}
+
+                        <label htmlFor="rating">Rating (1-5):</label>
+                        <select id="rating" name="rating" value={formData.rating} onChange={handleChange}>
+                            <option value="">Select Rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                        {errors.rating && <div className="error">{errors.rating}</div>}
+
+                        <label htmlFor="comment">Comments:</label>
+                        <textarea
+                            id="comment"
+                            name="comment"
+                            rows="5"
+                            value={formData.comment}
+                            onChange={handleChange}
+                        />
+                        {errors.comment && <div className="error">{errors.comment}</div>}
+
+                        <button type="submit" disabled={isSubmitting}>
+                            {isSubmitting ? 'Submitting...' : 'Submit Feedback'}
+                        </button>
+                    </form>
+
+                    <div className="feedback-list">
+                        <h2>Submitted Feedbacks ({feedbacks.length})</h2>
+                        {feedbacks.length === 0 ? (
+                            <p className="no-feedback">No feedback submitted yet.</p>
+                        ) : (
+                            <div>
+                                {feedbacks.map((feedback) => (
+                                    <div key={feedback.id} className="feedback-item">
+                                        <h4>{feedback.name} ({feedback.rating}/5)</h4>
+                                        <p><strong>Email:</strong> {feedback.email}</p>
+                                        <p><strong>Comment:</strong> {feedback.comment}</p>
+                                        <p><strong>Submitted:</strong> {feedback.submittedAt}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            transition: 0.3s;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Default Theme (Light Brown) */
+        .light-theme {
+            background-color: #f5e6d3;
+            color: #5a3e2b;
+        }
+
+        .light-theme button {
+            background-color: #d2a679;
+            color: white;
+        }
+
+        /* Dark Brown Theme */
+        .dark-theme {
+            background-color: #3e2723;
+            color: #f5e6d3;
+        }
+
+        .dark-theme button {
+            background-color: #6d4c41;
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body class="light-theme">
+
+    <h2>Age Calculator</h2>
+
+    <label>Select Birth Date:</label><br>
+    <input type="date" id="dob"><br>
+
+    <button onclick="calculateAge()">Calculate Age</button><br>
+
+    <!-- Theme Buttons -->
+    <button onclick="setLight()">Light Brown Theme</button>
+    <button onclick="setDark()">Dark Brown Theme</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculateAge() {
+            let dob = new Date(document.getElementById("dob").value);
+            let today = new Date();
+
+            if (!document.getElementById("dob").value) {
+                document.getElementById("result").innerHTML = "Please select a date.";
+                return;
+            }
+
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                let prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Age: " + years + " Years, " + months + " Months, " + days + " Days";
+        }
+
+        function setLight() {
+            document.body.className = "light-theme";
+        }
+
+        function setDark() {
+            document.body.className = "dark-theme";
+        }
+    </script>
+
+</body>
+</html>

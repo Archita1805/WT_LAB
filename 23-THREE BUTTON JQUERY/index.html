@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Style Switcher</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        /* -------- THEMES -------- */
+
+        /* Theme A */
+        .theme-a {
+            background: #ffffff;
+            color: #333;
+        }
+
+        /* Theme B (Light Pink) */
+        .theme-b {
+            background: #ffe4ec;
+            color: #5a2a3a;
+        }
+
+        /* Theme C */
+        .theme-c {
+            background: #1e1e1e;
+            color: #f1f1f1;
+        }
+
+        /* -------- HEADER -------- */
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 8px 16px;
+            margin-right: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* -------- CARD -------- */
+
+        .card {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        /* Theme B card */
+        .theme-b .card {
+            background: #fff0f5;
+            border: 1px solid #f3c6d3;
+        }
+
+        /* Theme C card */
+        .theme-c .card {
+            background: #2a2a2a;
+            border: 1px solid #444;
+        }
+
+        /* -------- FORM -------- */
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* Dark theme inputs */
+        .theme-c input,
+        .theme-c textarea {
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        /* -------- TABLE -------- */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        /* Dark theme table */
+        .theme-c th {
+            background: #444;
+        }
+    </style>
+</head>
+
+<body class="theme-a">
+
+    <h1>Style Switcher</h1>
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <button id="btn-a">Theme A</button>
+        <button id="btn-b">Theme B</button>
+        <button id="btn-c">Theme C</button>
+    </div>
+
+    <!-- Form -->
+    <div class="card">
+        <h3>User Form</h3>
+
+        <label>Name</label>
+        <input type="text">
+
+        <label>Email</label>
+        <input type="email">
+
+        <label>Message</label>
+        <textarea></textarea>
+
+        <button>Submit</button>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <h3>Data Table</h3>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>Alex</td>
+                <td>Active</td>
+            </tr>
+            <tr>
+                <td>Sam</td>
+                <td>Pending</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- jQuery -->
+    <script>
+        $(document).ready(function(){
+
+            $("#btn-a").click(function(){
+                $("body").removeClass().addClass("theme-a");
+            });
+
+            $("#btn-b").click(function(){
+                $("body").removeClass().addClass("theme-b");
+            });
+
+            $("#btn-c").click(function(){
+                $("body").removeClass().addClass("theme-c");
+            });
+
+        });
+    </script>
+
+</body>
+</html>
