@@ -1,0 +1,43 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+.btn {
+    padding: 6px 10px;
+    text-decoration: none;
+    color: white;
+    border-radius: 4px;
+}
+
+.edit { background: green; }
+.delete { background: red; }
+
+@media (max-width: 600px) {
+    table, th, td {
+        font-size: 12px;
+    }
+}

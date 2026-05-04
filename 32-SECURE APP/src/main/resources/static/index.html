@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Security App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #4facfe;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        #msg {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Login Security</h2>
+
+    <div class="section">
+        <h3>Register</h3>
+        <input id="ruser" placeholder="Username">
+        <input id="rpass" type="password" placeholder="Password">
+        <button onclick="register()">Register</button>
+    </div>
+
+    <div class="section">
+        <h3>Login</h3>
+        <input id="luser" placeholder="Username">
+        <input id="lpass" type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+async function register() {
+    let res = await fetch('/auth/register', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+            username: ruser.value,
+            password: rpass.value
+        })
+    });
+    msg.innerText = await res.text();
+}
+
+async function login() {
+    let res = await fetch('/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+            username: luser.value,
+            password: lpass.value
+        })
+    });
+    msg.innerText = await res.text();
+}
+</script>
+
+</body>
+</html>

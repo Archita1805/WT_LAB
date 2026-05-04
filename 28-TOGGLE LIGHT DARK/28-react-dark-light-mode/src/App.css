@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── CSS Variables ── */
+.app.light {
+  --bg: #f0ede8;
+  --bg2: #e4e0d8;
+  --surface: #ffffff;
+  --surface2: #f7f4f0;
+  --text-primary: #1a1714;
+  --text-secondary: #6b6560;
+  --accent: #e8603c;
+  --accent2: #f0a070;
+  --border: rgba(0,0,0,0.08);
+  --shadow: 0 8px 40px rgba(0,0,0,0.10);
+  --thumb-bg: #ffffff;
+  --track-off: #c8c4bc;
+  --glow: rgba(232, 96, 60, 0.15);
+}
+
+.app.dark {
+  --bg: #0f0e0d;
+  --bg2: #1a1917;
+  --surface: #1e1c1a;
+  --surface2: #252320;
+  --text-primary: #f0ede8;
+  --text-secondary: #8a857e;
+  --accent: #f07a50;
+  --accent2: #c85a30;
+  --border: rgba(255,255,255,0.07);
+  --shadow: 0 8px 40px rgba(0,0,0,0.50);
+  --thumb-bg: #f0ede8;
+  --track-off: #3a3835;
+  --glow: rgba(240, 122, 80, 0.18);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.4s ease, color 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Background glow ── */
+.bg-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: var(--glow);
+  filter: blur(120px);
+  top: -100px;
+  right: -100px;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* ── Header ── */
+.app-header {
+  padding: 2.5rem 2rem 0;
+  text-align: center;
+}
+
+.app-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.4s ease;
+}
+
+.title-icon {
+  font-size: 1.8rem;
+}
+
+/* ── Main layout ── */
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  width: 100%;
+}
+
+/* ── Theme Card ── */
+.theme-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
+  transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* ── Card Header (macOS bar) ── */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dot.red    { background: #ff5f57; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green  { background: #28c840; }
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.4s ease;
+}
+
+/* ── Card Body ── */
+.card-body {
+  padding: 2rem 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+/* ── Theme Preview ── */
+.theme-preview {
+  text-align: center;
+}
+
+.preview-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.theme-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  transition: color 0.4s ease;
+}
+
+.theme-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  transition: color 0.4s ease;
+}
+
+/* ── Toggle Row ── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.toggle-hint {
+  font-size: 1.2rem;
+}
+
+.toggle-btn {
+  position: relative;
+  width: 64px;
+  height: 34px;
+  border-radius: 34px;
+  border: none;
+  cursor: pointer;
+  background: var(--track-off);
+  transition: background 0.35s ease;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.toggle-btn.dark {
+  background: var(--accent);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--thumb-bg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s ease;
+}
+
+.toggle-btn.dark .toggle-thumb {
+  transform: translateX(30px);
+}
+
+/* ── Sample UI blocks ── */
+.sample-ui {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0.5;
+}
+
+.sample-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--text-secondary);
+  transition: background 0.4s ease;
+}
+
+.sample-bar.short {
+  width: 60%;
+}
+
+.sample-block {
+  height: 40px;
+  border-radius: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}

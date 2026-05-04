@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+/* Intersection layout */
+.intersection {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: auto;
+}
+
+/* Center box */
+.center-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: #1e293b;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+}
+
+/* Signal positions */
+.signal {
+  position: absolute;
+}
+
+.top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.left {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.right {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Signal box */
+.signal-box {
+  width: 50px;
+  height: 120px;
+  background: #111827;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Lights */
+.light {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #333;
+  transition: 0.3s;
+}
+
+.red.active {
+  background: red;
+  box-shadow: 0 0 10px red;
+}
+
+.yellow.active {
+  background: yellow;
+  box-shadow: 0 0 10px yellow;
+}
+
+.green.active {
+  background: limegreen;
+  box-shadow: 0 0 10px limegreen;
+}
